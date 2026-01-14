@@ -39,11 +39,13 @@
                                         <td>Rp {{ number_format($jab->tunjangan_jabatan, 0, ',', '.') }}</td>
                                         <td>Rp {{ number_format($jab->uang_makan_perhari, 0, ',', '.') }}</td>
                                         <td class="text-center">
-                                            <form action="{{ route('jabatan.destroy', $jab->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus jabatan ini?')">
+                                            <form action="{{ route('jabatan.destroy', $jab->id) }}" method="POST"
+                                                onsubmit="return confirm('Apakah Anda yakin ingin menghapus jabatan ini?')">
                                                 @csrf
                                                 @method('DELETE')
 
-                                                <a href="{{ route('jabatan.edit', $jab->id) }}" class="btn btn-md btn-warning">EDIT</a>
+                                                <a href="{{ route('jabatan.edit', $jab->id) }}"
+                                                    class="btn btn-md btn-warning">EDIT</a>
 
                                                 <button type="submit" class="btn btn-md btn-danger">HAPUS</button>
                                             </form>
@@ -54,23 +56,28 @@
                         </table>
                     </div>
                 </div>
+                <div class="card-footer">
+                    <a href="{{ route('print.jabatan') }}" class="btn btn-success btn-md"> Print Jabatan</a>
+                    <a href="{{ route('grafik.jabatan') }}" class="btn btn-danger btn-md"> Grafik Jabatan</a>
+                    <a href="{{ route('export.excel') }}" class="btn btn-info btn-md"> Export Excel</a>
+                </div>
             </div>
         </div>
     </div>
 @stop
 
 @section('js')
-<script>
-    $(document).ready(function() {
-        $('#jabatanTable').DataTable({
-            "responsive": true,
-            "lengthChange": true,
-            "autoWidth": false,
-            "pageLength": 10,
-            "language": {
-                "url": "//cdn.datatables.net/plug-ins/1.10.19/i18n/Indonesian.json"
-            }
+    <script>
+        $(document).ready(function() {
+            $('#jabatanTable').DataTable({
+                "responsive": true,
+                "lengthChange": true,
+                "autoWidth": false,
+                "pageLength": 10,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.19/i18n/Indonesian.json"
+                }
+            });
         });
-    });
-</script>
+    </script>
 @stop
