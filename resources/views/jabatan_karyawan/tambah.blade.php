@@ -20,7 +20,7 @@
                         <div class="form-group row">
                             <label class="form-label col-sm-2">Karyawan</label>
                             <div class="col-sm-4">
-                                <select name="karyawan_id" class="form-control" required>
+                                <select name="karyawan_id" id="karyawan_id" class="form-control" required>
                                     <option value="">-- Pilih Karyawan --</option>
                                     @foreach ($karyawan as $k)
                                         <option value="{{ $k->id }}" {{ old('karyawan_id') == $k->id ? 'selected' : '' }}>
@@ -31,7 +31,7 @@
                             </div>
                             <label class="form-label col-sm-2">Jabatan</label>
                             <div class="col-sm-4">
-                                <select name="jabatan_id" class="form-control" required>
+                                <select name="jabatan_id" id="jabatan_id" class="form-control" required>
                                     <option value="">-- Pilih Jabatan --</option>
                                     @foreach ($jabatan as $j)
                                         <option value="{{ $j->id }}" {{ old('jabatan_id') == $j->id ? 'selected' : '' }}>
@@ -56,4 +56,28 @@
             </div>
         </div>
     </div>
+@stop
+
+@section('css')
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+@stop
+
+@section('js')
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#karyawan_id').select2({
+            theme: 'bootstrap-5',
+            placeholder: '-- Pilih Karyawan --',
+            allowClear: true
+        });
+
+        $('#jabatan_id').select2({
+            theme: 'bootstrap-5',
+            placeholder: '-- Pilih Jabatan --',
+            allowClear: true
+        });
+    });
+</script>
 @stop

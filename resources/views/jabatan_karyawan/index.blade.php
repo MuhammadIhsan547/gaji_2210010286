@@ -37,14 +37,8 @@
                                         <td>{{ $jk->jabatan->nama_jabatan ?? '-' }}</td>
                                         <td>{{ \Carbon\Carbon::parse($jk->tanggal_mulai)->format('d/m/Y') }}</td>
                                         <td class="text-center">
-                                            <form action="{{ route('jabatan-karyawan.destroy', $jk->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
-                                                @csrf
-                                                @method('DELETE')
-
-                                                <a href="{{ route('jabatan-karyawan.edit', $jk->id) }}" class="btn btn-md btn-warning">EDIT</a>
-
-                                                <button type="submit" class="btn btn-md btn-danger">HAPUS</button>
-                                            </form>
+                                            <a href="{{ route('jabatan-karyawan.edit', $jk->id) }}" class="btn btn-md btn-warning">EDIT</a>
+                                            <button type="button" class="btn btn-md btn-danger btn-delete" data-id="{{ $jk->id }}" data-url="{{ route('jabatan-karyawan.destroy', $jk->id) }}">HAPUS</button>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -68,6 +62,46 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.19/i18n/Indonesian.json"
             }
+        });
+
+        // SweetAlert2 untuk konfirmasi hapus
+        $('.btn-delete').on('click', function() {
+            var url = $(this).data('url');
+            var id = $(this).data('id');
+            
+            Swal.fire({
+                title: 'Apakah Anda yakin?',
+                text: "Data yang dihapus tidak dapat dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Buat form untuk submit delete
+                    var form = $('<form>', {
+                        'method': 'POST',
+                        'action': url
+                    });
+                    
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': '_token',
+                        'value': '{{ csrf_token() }}'
+                    }));
+                    
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': '_method',
+                        'value': 'DELETE'
+                    }));
+                    
+                    $('body').append(form);
+                    form.submit();
+                }
+            });
         });
     });
 </script>
