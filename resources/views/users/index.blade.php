@@ -16,7 +16,7 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-bordered">
+                        <table id="penggunaTable" class="table table-bordered table-striped">
                             <thead>
                                 <tr>
                                     <th>NO.</th>
@@ -55,4 +55,20 @@
             </div>
         </div>
     </div>
+@stop
+
+@section('js')
+<script>
+    $(document).ready(function() {
+        $('#penggunaTable').DataTable({
+            "responsive": true,
+            "lengthChange": true,
+            "autoWidth": false,
+            "pageLength": 10,
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.19/i18n/Indonesian.json"
+            }
+        });
+    });
+</script>
 @stop

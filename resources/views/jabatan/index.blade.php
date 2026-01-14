@@ -1,0 +1,76 @@
+@extends('adminlte::page')
+
+@section('title', 'Data Jabatan')
+
+@section('content_header')
+    <h1 class="m-0 text-dark">Data Jabatan</h1>
+@stop
+
+@section('content')
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><strong>Table Data Jabatan</strong></h2>
+                    <a href="{{ route('jabatan.create') }}" class="btn btn-primary btn-md float-right"> Tambah Jabatan</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="jabatanTable" class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>NO.</th>
+                                    <th>NAMA JABATAN</th>
+                                    <th>GAPOK JABATAN</th>
+                                    <th>TUNJANGAN JABATAN</th>
+                                    <th>UANG MAKAN PERHARI</th>
+                                    <th class="text-center">AKSI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @php
+                                    $no = 1;
+                                @endphp
+                                @foreach ($jabatan as $jab)
+                                    <tr>
+                                        <td>{{ $no++ }}</td>
+                                        <td>{{ $jab->nama_jabatan }}</td>
+                                        <td>Rp {{ number_format($jab->gapok_jabatan, 0, ',', '.') }}</td>
+                                        <td>Rp {{ number_format($jab->tunjangan_jabatan, 0, ',', '.') }}</td>
+                                        <td>Rp {{ number_format($jab->uang_makan_perhari, 0, ',', '.') }}</td>
+                                        <td class="text-center">
+                                            <form action="{{ route('jabatan.destroy', $jab->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus jabatan ini?')">
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <a href="{{ route('jabatan.edit', $jab->id) }}" class="btn btn-md btn-warning">EDIT</a>
+
+                                                <button type="submit" class="btn btn-md btn-danger">HAPUS</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@stop
+
+@section('js')
+<script>
+    $(document).ready(function() {
+        $('#jabatanTable').DataTable({
+            "responsive": true,
+            "lengthChange": true,
+            "autoWidth": false,
+            "pageLength": 10,
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.19/i18n/Indonesian.json"
+            }
+        });
+    });
+</script>
+@stop

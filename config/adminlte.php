@@ -322,6 +322,16 @@ return [
             'route' => 'pengguna.index',
             'icon' => 'fas fa-fw fa-user',
         ],
+        [
+            'text' => 'Jabatan',
+            'route' => 'jabatan.index',
+            'icon' => 'fas fa-fw fa-briefcase',
+        ],
+        [
+            'text' => 'Jabatan Karyawan',
+            'route' => 'jabatan-karyawan.index',
+            'icon' => 'fas fa-fw fa-user-tie',
+        ],
 
         ['header' => 'account_settings'],
         [
@@ -426,7 +436,7 @@ return [
 
     'plugins' => [
         'Datatables' => [
-            'active' => false,
+            'active' => true,
             'files' => [
                 [
                     'type' => 'js',
